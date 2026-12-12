@@ -10,6 +10,9 @@ reflection alone is not an empirical result or a skeptic review.
 
 Phrase entries as beliefs, predictions, falsifiers, and alternatives. Link to
 results docs as backlinks rather than restating results here.
+Score only the prediction recorded before its test; a related observed result
+does not confirm a new forecast. Keep the exact prediction and its scoped evidence
+linked under the [conjecture rules](thor-document-rules.md#conjectures).
 
 ## Current conjectures
 

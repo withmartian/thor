@@ -84,6 +84,8 @@ study-note location, in the topic-specific agent contract.
   display; use unrounded values for cap checks and retain needed precision in raw
   billing records and unit rates. Mark estimates with `~$`; label unavailable cost
   components `unknown` rather than treating them as zero or calling a subtotal the total.
+  Apply display changes to new reporting and updated current-facing prose; do not
+  reformat frozen ledger history or byte-pinned records solely to change precision.
 
 ## Thread Isolation And Phase Boundaries
 
@@ -186,8 +188,15 @@ Use it to orient a human or agent quickly to:
 Rules:
 
 - Include an executive summary.
+- Apply the [executive-summary reader rules](#executive-summary) to its opening:
+  explain the current achievement and decision-relevant gap, and omit qualifications
+  already implied by the stated scope. This is the thread's current story, not a
+  catalogue of study closeouts.
 - Cover only the current top claims, not all claims and not all experiments.
 - Prefer current-state language over historical process language.
+- Replace the affected account when a result changes it; do not prepend dated updates
+  to a superseded summary. Keep changing inventories and delivery status in their
+  canonical reference or run record, with a link from the summary.
 - Remove stale rejected frames instead of preserving them as findings.
 - Link outward to the claim-evidence map, results synthesis, results ledger, and agenda for detail.
 - Update only when a result changes the current story.
@@ -230,6 +239,10 @@ Rules:
 - Mark exploratory or pending-review bundles explicitly; recording a bundle does not promote its conclusions.
 - Do not turn this file into a claim-evidence map.
 - Do not rewrite old entries merely because later terminology improved unless the old entry is misleading or blocks navigation.
+- Verify that each completed bundle is discoverable through the contract's mapped
+  ledger route, including its shard directory, renderer or index. For a missed
+  historical delivery, add a labelled late entry or dated navigation pointer with
+  the actual event date; preserve existing entries and their order.
 
 ## Claim-Evidence Map
 
@@ -459,6 +472,9 @@ Rules:
 - Human-owned and agent-owned conjectures can disagree; that tension is useful and can influence agenda rankings.
 - Do not list metrics, artifact filenames, bundle histories, or long experiment chains unless a specific cell anchors a belief, prediction, or alternative.
 - Use evidence documents as backlinks, not copied summaries.
+- Score the prediction that was recorded before its test. A related result or an
+  observed follow-up does not confirm a newly written forecast; retain the exact
+  prediction, study scope and review limitation rather than borrowing its verdict.
 - Phrase content as beliefs, predictions, falsifiers, and alternatives. If the prose mainly says “we observed”, move it to an empirical doc.
 - If a conjecture needs detailed support, link to results synthesis or claim-evidence rather than restating the result.
 
@@ -524,7 +540,37 @@ different order explicitly in its contract.
 
 ## Post-Update Cross-Document Audit
 
-After changing project docs, compare the changed documents against each other before stopping.
+Audit the **changed fact and its dependent statements**, not just the files in the
+diff. Apply this at result/review closeout and after a delivery, retirement,
+qualification or operating-contract change:
+
+1. Identify the authoritative study, review, decision or interface definition.
+   Search the affected thread's top-level documents and linked programme boards or
+   inventories for that subject/identifier, including documents not yet edited.
+2. Reconcile the uses with that source. Keep measurement validity, evidence tier,
+   scientific review and publication status distinct: a recorded/published artifact
+   or passing software audit does not supply a missing research review. Refresh
+   pending-review lists, active-work rows, qualification descriptions and consumer
+   blockers when their source state changes.
+3. Read the whole affected section in its document role. Replace superseded current
+   prose and duplicated status; keep detailed evidence in its owning study/claim/
+   reference and history in the ledger. Confirm that completed records remain
+   reachable through the mapped ledger route. Do not invent a successor, rank,
+   allocation or receiver decision to fill a routing gap.
+4. Follow important links and check their **meaning**. A current-policy link must
+   land on substantive current instructions, not an empty compatibility anchor,
+   retired interface or historical decision. Pin historical decisions to a durable
+   record or Git revision instead of a mutable agenda. Prefer named obligations
+   over copied checklist step numbers; verify API/schema examples against their
+   canonical definitions. Treat machine-read Markdown headings and table columns
+   as interfaces: check their consumers when renaming them.
+
+Preserve published identifiers, historical evidence and human ownership. Report
+unresolved owner decisions or conflicting human statements with their exact sources
+instead of silently settling them. In the existing completion response, name the
+state contradictions repaired and any unresolved ones. Link/checker success alone
+does not establish this semantic consistency; no separate audit receipt or approval
+round is required.
 
 Ask:
 

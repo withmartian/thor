@@ -74,8 +74,11 @@ takeaway rather than the axes. Omit when no single plot honestly conveys the fin
   findings and resolution for interpretation, verdict and prediction scoring;
   link the actual review. State not required only with the policy reference>`
 - **Limitations**: `<what this does not show>`
-- **Doc updates**: `<affected docs in the canonical update order, after required
-  review; human-owned conjecture revisions are proposals to the owner>`
+- **Doc updates**: `<after the applicable review, trace changed result/review state
+  through dependent router docs, boards and inventories, including files outside
+  the initial diff; state contradictions repaired and unresolved owner decisions;
+  human-owned conjecture revisions remain proposals>` — follow the
+  [cross-document audit](thor-document-rules.md#post-update-cross-document-audit).
 - **Next read**: `<frozen / reopen / replicate / different assay?>`
 
 ## Template setup — remove when copying

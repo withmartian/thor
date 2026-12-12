@@ -6,6 +6,9 @@ State the compact current empirical story. Update it when a result changes that
 story under the active contract's review policy. Link claims to their evidence and
 review state; keep detailed interpretation in synthesis and bundle history in the
 ledger. Use only the few anchor numbers that change the current read.
+Replace the affected account rather than prepend a dated update. Before handback,
+check its consequential assertions against their sources and dependent documents
+under the [cross-document audit](thor-document-rules.md#post-update-cross-document-audit).
 
 ## Executive summary
 
