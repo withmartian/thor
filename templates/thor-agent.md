@@ -90,7 +90,9 @@ Use this after any restart, compaction, model/vendor swap, or long pause:
    For multi-topic research, ask for the assignment when the task does not identify one.
 2. Run `git status` before edits, experiments or infrastructure work. Leave
    unrelated changes with their owner; a dirty checkout alone is not a blocker.
-3. Read the results summary, experiment agenda and active study note for research
+3. For a post-result review, first perform the
+   [summary-only reader check](thor-document-rules.md#summary-only-reader-check)
+   before reading research history. Read the results summary, experiment agenda and active study note for research
    work. For a scoped documentation task, read the affected docs and their rules.
 4. Before planning or running an experiment, read [Experiment Tiers](#experiment-tiers)
    and Document Rules' [phase order](thor-document-rules.md#thread-isolation-and-phase-boundaries),
@@ -153,6 +155,11 @@ link to it from topic contracts, recording any scoped exceptions there.
 - Tier changes process, not reporting honesty, control requirements, ownership
   or resource permissions. A project-defined short form names its required fields;
   choose it before results, not to suit the outcome.
+- Every completed study note, including a short form or recorded exploratory study,
+  opens with an [executive summary](thor-document-rules.md#executive-summary).
+  Apply the same opening-page rules and summary-only reader check across research topics.
+  Before handback, isolate the title and summary for the author pass and resolve
+  any reader `revise`; completion of the research alone does not finish the document.
 
 ## Research Contract
 

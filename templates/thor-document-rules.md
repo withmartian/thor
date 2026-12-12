@@ -154,7 +154,7 @@ Rules:
 - This keeps review independent of the author's framing and continuously tests whether docs are self-sufficient for rehydration.
 - A different model or vendor is encouraged but not required; a separate context is required. A self-check in the working session does not pass a gate.
 - Gate 1, pre-launch: before an experiment launches, the skeptic audits the study-note pre-run sections. Is the positive control real? Is the minimal-effect and power statement honest? Does the success condition discriminate live conjectures rather than admit a gameable pass? Are controls adequate?
-- Gate 2, post-result: audit interpretation, verdict and prediction scoring before using gated results in router-doc updates. Is the verdict over-claimed? Is `invalid` or `ambiguous` dodging a supported verdict? Is prediction scoring generous? Apply any explicit provisional-use exception from the agent contract.
+- Gate 2, post-result: start with the [summary-only reader check](#summary-only-reader-check), then audit interpretation, verdict and prediction scoring before using gated results in router-doc updates. Is the verdict over-claimed? Is `invalid` or `ambiguous` dodging a supported verdict? Is prediction scoring generous? Apply any explicit provisional-use exception from the agent contract.
 - Blocking concerns must be resolved before passing the gate, or explicitly overruled with a one-line written justification in the study note.
 - The working thread owns the final call; unresolved disagreement is recorded, not hidden.
 - Record the reviewer/context, reviewed source references, findings and resolution in the study note's Skeptic Review sections. Keep the actual review or a durable link to it; a bare `passed` checkbox is insufficient.
@@ -294,8 +294,8 @@ agent contract permits it. Select the tier and form before seeing results.
 
 Required pre-run sections:
 
-- **Question**: the specific empirical question.
-- **Motivation**: why this question matters now, and the end goal it advances.
+- **Question**: the specific empirical question, stated directly. Omit who commissioned it and the sequence of earlier plans.
+- **Motivation**: why answering this question matters and the end goal it advances. Include prior findings only when they explain the present scientific question.
 - **Hypothesis / Competing Reads**: what live beliefs the result can distinguish, written neutrally rather than as advocacy.
 - **Design**: model, data, intervention, controls, metrics, sample sizes, and scope. State the minimal effect of interest and whether the stated sample sizes can detect it; if they cannot, say so before the run.
 - **Positive Control**: a known-positive manipulation included in the assay that demonstrates the metric can move under this harness.
@@ -310,7 +310,7 @@ Required pre-run sections:
 
 Required post-run sections:
 
-- **Executive Summary**: skim-reader summary at the **top** of the study note, written once results are in, marked `unreviewed` while required review is pending, then refreshed to the reviewed verdict.
+- **Executive Summary**: standalone account of the goal, finding and significance at the **top** of every completed study note, including short forms and recorded exploratory studies. Apply the reader check below; preserve the tier's review state.
 - **Run Record**: command, environment, local/VM status, dates, artifact paths, upload links, commit or hash if relevant, and actual total cost (or labelled estimate/unknown).
 - **Results**: key quantitative and qualitative results.
 - **Interpretation**: actual read against the pre-stated success, failure, ambiguous, and invalid conditions.
@@ -340,16 +340,103 @@ Study-note rules:
 
 ### Executive Summary
 
-Role: let a skim reader learn what this study found without reading the body.
+Role: explain the study to a technically literate researcher who has not read its
+body, predecessors or local vocabulary.
 
-- Place it at the **top** of the study note, after the role pointer and status/tier lines, before `Question`.
-- Write it during result recording, mark it `unreviewed` while required review is pending, and refresh it after review. Before results, omit the section or state `Awaiting results`; do not present a predicted finding as observed.
-- Keep it short: a few sentences. State a null result and its scope, for example `No effect above the preregistered threshold was detected; the passing control and sensitivity analysis support a negative verdict within this assay.` Use that wording only when those conditions hold; report inadequate sensitivity as `underpowered` instead.
-- State the takeaway, not the method. Give at most a few anchor numbers, and only where the number *is* the takeaway.
-- Do not restate detail already in `Results` or `Interpretation`. Link down to them instead.
-- Name the most important caveat when one would change how a skim reader uses the result.
-- Use the study's verdict vocabulary (`positive`, `negative`, `ambiguous`, `underpowered`, `invalid`) so the summary and the interpretation cannot drift apart.
-- If the summary is later overtaken by a subsequent study, prepend a short dated correction rather than silently rewriting the original read.
+- Put the summary immediately after the title, role pointer and compact status line,
+  before all other prose. Write it when results exist, including for incomplete runs;
+  refresh it after review. A pre-launch note may omit it or say `Awaiting results`.
+- Answer **what we tried to achieve, what happened, and what it means** in a few
+  connected sentences. State whether the objective was achieved and what the finding
+  enables, rules out or leaves undecided. Explain preparatory success in terms of the
+  research it enables; a passing check or a verdict label alone is not a finding.
+- Give the title a descriptive research question or result; omit internal model/task
+  codes and workflow labels when they add no meaning for a new reader.
+- Name the task, intervention and comparison in ordinary language. Replace local arm
+  codes, stage numbers and internal status terms with descriptions; explain an essential
+  technical term on first use. A glossary link cannot supply missing opening context.
+- Keep only numbers that carry the conclusion, with the comparison needed to understand
+  them. Repeat essential facts from Results or Interpretation; leave derivations,
+  inventories and exact provenance there. Rewrite within the existing summary's length;
+  a newly added summary normally needs one short paragraph.
+- Include a limitation only when it changes the reader's interpretation or use of the
+  stated finding. Integrate necessary scope into the claim. Omit automatic disclaimers
+  and exclusions already implied by that scope: a claim about a simplified program does
+  not need a trailing reminder that it is not a claim about the original model.
+- **Exclude low-value “how we got here” prose from the whole opening page**, including
+  Question and Motivation: authorization, commissioning, earlier plan versions, review
+  rounds, repairs, handoffs, publication receipts and routine shutdowns. Retain a fact
+  there only when it explains the scientific result or why the question is unanswered.
+  Put necessary operational history in the existing run/review record; delete redundant
+  narration. Do not replace it with a list of what the study did not do.
+- Keep review state and outcome in the compact status line and make the prose agree
+  with them. Preserve consequential amendments and historical evidence in the body;
+  update the opening to a coherent current account instead of stacking corrections.
+
+#### Author pass — before handing back any completed study note
+
+1. Draft from the scientific question, measured result and decision consequence.
+   Do not compress the execution log into a summary or copy its status vocabulary.
+2. **Try deleting each sentence and clause.** Keep it only if deletion loses information
+   needed to understand the goal, result or consequence. Remove routine success reports,
+   historical comparisons and exclusions already entailed by the claim's subject.
+   Compress a list of numbers to the comparison that decides the question.
+3. Read the title and summary in isolation. A reader must be able to state the goal,
+   achievement and meaning without expanding local codes or following a link. Check
+   the whole opening page for the same defects, then verify every retained assertion
+   against the study record. Preserve material uncertainty and review state.
+
+A draft is not ready for handback merely because the headings exist or the research
+review passed. Revise missing meaning and low-value prose before presenting it to
+the human. Apply this author pass to every recorded study, including ungated pilots.
+Include this finish condition in delegated writing briefs; the coordinating agent
+checks compliance rather than serving as the routine first editor.
+
+#### Summary-only reader check
+
+Start the existing post-result review with this brief, before the study body, linked
+predecessors or glossary:
+
+> Read only the title and executive summary. State the goal, what was achieved, and
+> what that means, using only this text. Mark a missing answer instead of supplying
+> it from your knowledge. Name sentences or clauses that add only workflow history,
+> routine completion, excessive numerical detail or a limitation already implied by
+> the claim. Return `ready` or `revise` with the specific missing meaning or deletions.
+> Then read the study and verify the surviving claims and material qualifications.
+
+Include that reader assessment in the existing review response. An author resolves
+`revise` before document closeout; a scientific PASS does not resolve it. For notes
+with no required reviewer, use the author pass above. These are documentation finish
+conditions, not additional experiment approvals or reasons to rerun measurements.
+
+When human or reviewer feedback exposes a recurring writing failure, correct its
+shared instruction or example and the template/review prompt that consumes it as
+part of the fix. A one-off rewrite alone does not resolve a process defect.
+
+#### Worked examples
+
+These are illustrative wording examples, not project results:
+
+Delete “the human authorized the study,” “all controls passed,” “the worker stopped,”
+and “this extends the earlier checks” from an ordinary result summary. A failed
+control that prevented the measurement is different: it explains an unanswered
+question. Replace “37.53%/37.43% and 37.51%/35.45% at two rates” with “both models
+stayed below 38% at both rates, versus the 95% target” when that is the decision.
+After “we proved the simplified program correct,” omit “the original model remains
+unproved.” After “this qualifies a candidate for verification tests,” omit “verification
+benefit remains unmeasured.” Neither adds information to the scoped accomplishment.
+
+- **Positive:** “We tested whether a model could lose a quarter of its weights while
+  retaining language-prediction quality. Pruning caused only a small loss on both
+  tested models. This makes the pruned versions useful candidates for the next
+  comparison of how easily their computation can be extracted.”
+- **Negative:** “We tried replacing input-dependent normalization with fixed values
+  to simplify verification. Both replacements severely damaged prediction quality.
+  These replacements are unsuitable without further training.”
+- **Incomplete:** “We tried to measure whether the trained model could be compressed
+  further. The compressed implementation failed its numerical-agreement check, so the
+  experiment could not measure the compression benefit. The comparison needs a
+  numerically reliable implementation before it can answer that question.”
 
 Optional graphic:
 
