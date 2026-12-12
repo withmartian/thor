@@ -37,6 +37,9 @@ project-wide `thor-document-rules.md`, `thor-glossary.md` and master
 | Document rules | `thor-document-rules.md` |
 | Glossary | `thor-glossary.md` |
 
+Apply [budget scope, contingency and cost reporting](thor-document-rules.md#budgets-and-cost-reporting)
+to all configured limits and approved work across every thread.
+
 ## Thread Registry
 
 *Multi-topic projects only. Delete this section in a single-topic project.*

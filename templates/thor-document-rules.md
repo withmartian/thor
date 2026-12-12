@@ -69,6 +69,22 @@ study-note location, in the topic-specific agent contract.
 - Keep that evidence in the existing study or run record; add no separate receipt
   or approval step merely to prove that an instruction was read.
 
+## Budgets And Cost Reporting
+
+- Treat an approved budget as one total ceiling for the authorized work: CPU/GPU/VM
+  compute, storage/network, and model/API usage, including the main agent,
+  subagents, reviews and retries. Apply this to every thread; do not seek separate
+  model-cost approval inside the approved scope and ceiling unless the human
+  explicitly restricted the approval to particular cost categories.
+- When requesting a budget, show the base total estimate, **30% contingency**, and
+  requested ceiling (`base × 1.30`). Include contingency once inside the request;
+  it does not enlarge an existing approved cap or count as actual spend.
+- Report total estimated/actual costs and budget amounts in chat and docs to the
+  **nearest dollar (0dp)**, e.g. `$123`. Sum at full precision and round only for
+  display; use unrounded values for cap checks and retain needed precision in raw
+  billing records and unit rates. Mark estimates with `~$`; label unavailable cost
+  components `unknown` rather than treating them as zero or calling a subtotal the total.
+
 ## Thread Isolation And Phase Boundaries
 
 Thor uses separate work phases to prevent conjectures, private reasoning, or stale in-memory context from bleeding into empirical records. A research thread is a topic; reviewer independence requires a separate conversation/context, not merely a different role in the same conversation.
@@ -260,7 +276,8 @@ Rules:
 - Rerank after each meaningful result once its required review passes. Exploratory
   results may guide the next run under the agent contract's tier policy; link their
   record and retain the `exploratory / unreviewed` label.
-- Each entry states why it is next, the end goal it advances, its estimated cloud cost in dollars
+- Each entry states why it is next, the end goal it advances, its estimated total cost under
+  [Budgets And Cost Reporting](#budgets-and-cost-reporting)
   and probability of success (`unknown` if not estimable), and its status with the date of its last
   real status change. Success is a positive or negative finding that guides the next steps. For a
   blocked entry, estimate as if the blocker clears. Once its study note exists, keep the estimates
@@ -283,7 +300,8 @@ Required pre-run sections:
 - **Design**: model, data, intervention, controls, metrics, sample sizes, and scope. State the minimal effect of interest and whether the stated sample sizes can detect it; if they cannot, say so before the run.
 - **Positive Control**: a known-positive manipulation included in the assay that demonstrates the metric can move under this harness.
 - **Success / Failure / Ambiguous Conditions**: what result would count as positive, negative, inconclusive, or invalid before seeing the data.
-- **Cost Estimate**: estimated cloud cost in dollars to complete the study, or `unknown`.
+- **Cost Estimate**: estimated total cost to complete the study, or `unknown`, following
+  [Budgets And Cost Reporting](#budgets-and-cost-reporting); include contingency when requesting a budget.
 - **Probability Of Success**: estimated chance the study yields a positive or negative finding that guides the next steps, or `unknown`.
 - **Skeptic Review (pre-launch)**: reviewer/context, source references, findings and resolution before launch, or `not required` with the applicable policy reference.
 - **Decision Impact**: what each outcome would change in results summary, results synthesis, claim-evidence map, conjectures, or agenda.
@@ -293,7 +311,7 @@ Required pre-run sections:
 Required post-run sections:
 
 - **Executive Summary**: skim-reader summary at the **top** of the study note, written once results are in, marked `unreviewed` while required review is pending, then refreshed to the reviewed verdict.
-- **Run Record**: command, environment, local/VM status, dates, artifact paths, upload links, commit or hash if relevant.
+- **Run Record**: command, environment, local/VM status, dates, artifact paths, upload links, commit or hash if relevant, and actual total cost (or labelled estimate/unknown).
 - **Results**: key quantitative and qualitative results.
 - **Interpretation**: actual read against the pre-stated success, failure, ambiguous, and invalid conditions.
 - **Prediction Scoring**: score each standing conjecture-file prediction this result bears on as `confirmed`, `refuted`, or `untouched`. A run that scores no predictions should say so explicitly.
@@ -306,8 +324,8 @@ Study-note rules:
 
 - Write the pre-run sections before launching the experiment.
 - Keep a `Status:` line below the title and role pointer: the study's current state and the date of its last real status change.
-  When the study completes, add its outcome and its cloud cost (`~$` if estimated), e.g.
-  `Status: complete · underpowered (unreviewed) · ~$1.21 · last changed 2026-10-26`. Outcomes are
+  When the study completes, add its outcome and its total cost (0dp; `~$` if estimated), e.g.
+  `Status: complete · underpowered (unreviewed) · ~$1 · last changed 2026-10-26`. Outcomes are
   `positive`, `negative`, `mixed`, `ambiguous`, `underpowered`, `invalid`, `incomplete`, or `delivered`
   for a non-experiment output; add `(unreviewed)` while required post-result review is pending.
 - State the tier and link its review policy. A policy exemption is `not required`,

@@ -8,7 +8,8 @@ may guide the next run with their `exploratory / unreviewed` label and record li
 Move completed trails to the study note or ledger, then delete the completed
 entries here. Keep the queue within the configured agenda cap.
 
-Estimate cost and probability of a decision-useful result here until a study note
+Estimate total cost under [Budgets And Cost Reporting](thor-document-rules.md#budgets-and-cost-reporting)
+and probability of a decision-useful result here until a study note
 exists, then link to its estimates rather than maintaining two copies. Use
 `unknown` for an unestimable value; estimate blocked work assuming its blocker clears.
 
@@ -20,7 +21,7 @@ exists, then link to its estimates rather than maintaining two copies. Use
 
 ## Ranked queue
 
-| Priority | Status · last changed | Next step | Information it would produce | End goal it advances | Which belief it updates | Cloud cost estimate | P(success) | Done when |
+| Priority | Status · last changed | Next step | Information it would produce | End goal it advances | Which belief it updates | Total cost estimate | P(success) | Done when |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Ready · `<YYYY-MM-DD>` | `<the experiment>` | `<what we'd learn>` | `<goal>` | `<Cxx / Axx>` | `<$range or unknown>` | `<range or unknown>` | `<criterion>` |
 | 2 | Blocked · `<YYYY-MM-DD>` | `<the experiment>` | `<what we'd learn>` | `<goal>` | `<Cxx / Axx>` | `<$range or unknown>` | `<range or unknown>` | `<criterion>` |

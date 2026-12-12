@@ -18,7 +18,7 @@ and the review-policy link to `../<topic>-agent.md#experiment-tiers` (or its can
 project-wide location). Adjust again for deeper folders, then remove these setup instructions.
 
 On completion, use:
-`Status: complete · <outcome> (unreviewed) · ~$<cloud cost> · last changed <YYYY-MM-DD>`.
+`Status: complete · <outcome> (unreviewed) · ~$<total cost, 0dp> · last changed <YYYY-MM-DD>`.
 Remove `(unreviewed)` after required post-result review passes. A review exemption
 is `not required` with a policy reference, never a claimed review pass.
 
@@ -52,7 +52,9 @@ takeaway rather than the axes. Omit when no single plot honestly conveys the fin
   A negative verdict requires a passing positive control and detectable-effect
   sample sizes>`
 - **Ambiguous / invalid condition**: `<what would make the run inconclusive or void>`
-- **Cost estimate**: `<estimated cloud cost in dollars to complete the study, or unknown>`
+- **Cost estimate**: `<estimated total cost to complete the study, or unknown; for a budget
+  request, show base + contingency = requested ceiling>` — follow
+  [Budgets And Cost Reporting](thor-document-rules.md#budgets-and-cost-reporting).
 - **Probability of success**: `<estimated chance of a positive or negative finding that guides
   the next steps, or unknown>`
 - **Skeptic review (pre-launch)**: `<reviewer/context, reviewed source references,
@@ -67,6 +69,7 @@ takeaway rather than the axes. Omit when no single plot honestly conveys the fin
 - **Executive summary**: `<written at the top of this note, not here — see the
   section above. Refresh it after required post-result review>`
 - **Run record**: `<command, environment, dates, artifact paths, source revision/hash;
+  actual total cost, or labelled estimate/unknown;
   account for completed, failed, incomplete and missing runs>`
 - **Results**: `<key quantitative and qualitative results, including observed
   control outcomes and links to the outputs supporting the verdict>`
