@@ -1,0 +1,13 @@
+{
+  "docs": "docs",
+  "topics": ["thor"],
+  "always_read": ["thor-agent.md"],
+  "per_topic": [
+    "{topic}-agent.md",
+    "{topic}-results-summary.md",
+    "{topic}-next-steps.md"
+  ],
+  "topic_word_budget": 32000,
+  "shared_word_budgets": {},
+  "top_level_doc_budget": 90
+}

@@ -20,6 +20,8 @@ project-wide `thor-document-rules.md`, `thor-glossary.md` and master
 | Goal | `<one-sentence research goal>` |
 | Autonomy / resource limits | `<approved scope, budget and resources; any explicit human-set session limit>` |
 | Exploratory budget | Not configured. Set a per-run cost/resource ceiling to enable the exploratory tier below. |
+| Automatic overrun | `<how far an already-started run may exceed its approved amount without asking, e.g. $25 or 25%, whichever is greater>` |
+| Repair / search attempts | `<attempts per distinct blocker or candidate family inside a named item, e.g. 3>` |
 | Depth budget | `<n consecutive same-line studies without a conjecture update, e.g. 4>` |
 | Agenda entry cap | `<n active entries, e.g. 8>` |
 | Skeptic model | `<any model in a separate review context; different model/vendor encouraged, not required>` |
@@ -37,8 +39,8 @@ project-wide `thor-document-rules.md`, `thor-glossary.md` and master
 | Document rules | `thor-document-rules.md` |
 | Glossary | `thor-glossary.md` |
 
-Apply [budget scope, contingency and cost reporting](thor-document-rules.md#budgets-and-cost-reporting)
-to all configured limits and approved work across every thread.
+Apply [budget scope and cost reporting](thor-document-rules.md#budgets-and-cost-reporting)
+to all configured limits and approved work. Cost is reported, never gated.
 
 ## Thread Registry
 
@@ -76,6 +78,7 @@ copy is how two threads end up with rival definitions of the same term.
 | `thor-document-rules.md` | Portable document roles, update order, skeptic gates, anti-patterns |
 | `thor-glossary.md` | Canonical vocabulary across all threads (anti-drift) |
 | `thor-study-template.md` | Study-note template; copy per experiment into `study-<thread>/` |
+| `thor-engineering.md` | Sharing one clone, shared code, the test gate, detached runs, resource ownership |
 | `<project cross-thread contract>` | `<schemas, thresholds, interfaces that several threads must agree on. Divergence here breaks integration silently.>` |
 
 Where several threads must agree on a schema, threshold, or interface, give it
@@ -84,27 +87,35 @@ shared constant inside a thread's docs is a drift bug, not documentation.
 
 ## Rehydration
 
-Use this after any restart, compaction, model/vendor swap, or long pause:
+Use this after any restart, compaction, model/vendor swap, or long pause. **Every
+agent and every child pays this path in full, so keep it short**: read the minimum
+first, then read the rest only when the next step needs it.
+
+**Always, before anything else:**
 
 1. Read this file and the assigned topic's contract from the registry, if separate.
    For multi-topic research, ask for the assignment when the task does not identify one.
 2. Run `git status` before edits, experiments or infrastructure work. Leave
    unrelated changes with their owner; a dirty checkout alone is not a blocker.
-3. For a post-result review, first perform the
-   [summary-only reader check](thor-document-rules.md#summary-only-reader-check)
-   before reading research history. Read the results summary, experiment agenda and active study note for research
-   work. For a scoped documentation task, read the affected docs and their rules.
-4. Before planning or running an experiment, read [Experiment Tiers](#experiment-tiers)
-   and Document Rules' [phase order](thor-document-rules.md#thread-isolation-and-phase-boundaries),
-   [evidence rules](thor-document-rules.md#evidence-and-verdict-rules) and
-   [skeptic gates](thor-document-rules.md#skeptic-gates).
-5. Before editing docs, read their roles and the [update workflow](thor-document-rules.md#when-to-update-what).
-6. Read results synthesis for mechanism detail, claim-evidence for claim support,
-   and the ledger for bundle coverage. Read the relevant conjecture entries for
-   experiment selection; read full conjecture sets for a full rerank.
-7. Consult the glossary for unfamiliar terms and before introducing terminology.
-8. Check the project's infrastructure/auth rules before the corresponding remote
-   action. Local documentation work requires no cloud authentication or VM inspection.
+3. Read the topic's results summary, its experiment agenda and the active study
+   note. That is enough to start work.
+
+**Then read only what the next step actually needs**, at the point you need it:
+
+| Before you | Read |
+| --- | --- |
+| plan or run an experiment | [Experiment Tiers](#experiment-tiers) and Document Rules' [phase order](thor-document-rules.md#thread-isolation-and-phase-boundaries), [evidence rules](thor-document-rules.md#evidence-and-verdict-rules) and [skeptic gates](thor-document-rules.md#skeptic-gates) |
+| edit docs | their [roles](thor-document-rules.md#role-catalog) and the [update workflow](thor-document-rules.md#when-to-update-what) |
+| interpret a mechanism, claim or bundle | results synthesis, claim-evidence, the ledger — whichever holds that detail |
+| select the next experiment | the relevant conjecture entries; whole conjecture sets only for a full rerank |
+| start a post-result review | the [summary-only reader check](thor-document-rules.md#summary-only-reader-check), before the study body |
+| share a clone, fork a runner or launch detached work | [thor-engineering.md](thor-engineering.md) |
+| take a remote or paid action | the project's infrastructure/auth rules |
+| meet an unfamiliar term | the glossary entry for it, not the whole file |
+
+Read each shared source once per context, and read sections rather than whole files.
+A fresh child gets the committed paths it needs in its brief; it does not re-read the
+programme. Local documentation work needs no cloud authentication or VM inspection.
 
 ## Sources Of Truth
 
@@ -156,10 +167,8 @@ link to it from topic contracts, recording any scoped exceptions there.
   or resource permissions. A project-defined short form names its required fields;
   choose it before results, not to suit the outcome.
 - Every completed study note, including a short form or recorded exploratory study,
-  opens with an [executive summary](thor-document-rules.md#executive-summary).
-  Apply the same opening-page rules and summary-only reader check across research topics.
-  Before handback, isolate the title and summary for the author pass and resolve
-  any reader `revise`; completion of the research alone does not finish the document.
+  opens with an [executive summary](thor-document-rules.md#executive-summary) that a
+  reader can understand on its own. That is a writing standard, not another gate.
 
 ## Research Contract
 
@@ -167,6 +176,58 @@ Follow the [phase order](thor-document-rules.md#thread-isolation-and-phase-bound
 and [skeptic rules](thor-document-rules.md#skeptic-gates) for the selected tier,
 unless the user explicitly overrides them. The portable workflow and update order
 live in Document Rules; the local choices and infrastructure steps live here.
+
+### Research-Contract Loop Authorization
+
+When the human says **"proceed under the research contract"**, or anything
+materially similar, the agent is authorized to advance the named item through
+every phase inside the approved scope and budget until a stop condition fires.
+If the human names an agenda rank, standing entry, study note or experiment
+number, that item is selected even when another entry is ranked higher; this is
+how several agents work different ranks at once. If no item is named, take the
+topic's highest-ranked unblocked item.
+
+The loop includes writing or amending the study note, preparing locks and cost
+forecasts, launching required separate-context reviews, resolving or explicitly
+carrying non-blocking findings, executing the approved run, recording results and
+actual costs, running required post-result review before reviewed uses, updating
+router docs and running the cross-document audit.
+
+**Repair and search are included by default.** If an implementation, packaging,
+publication, source-lock or control path fails, stop the affected judged claim,
+record the failure, then attempt a bounded repair inside the same named item. If a
+candidate, route or discriminator is inconclusive before it yields a claim-bearing
+result, try the next sensible candidate within that item. Make up to the configured
+number of [repair / search attempts](#project-config) per distinct blocker or
+candidate family before stopping as exhausted. The human need not separately say "repair" or
+"search". This is not licence to shop for an outcome: never change a locked success
+predicate after seeing judged outcomes, open held-out data to tune the same claim,
+add an arm outside the named scope or bypass a failed verdict-gating control. Record
+what failed, what changed and what controls reran.
+
+Stop only when one of these fires:
+
+- a safety, resource-ownership or data-custody guardrail blocks the step;
+- credentials, 2FA or external access need the human;
+- the next step would leave the named item's scope;
+- a verdict-gating control still fails after bounded repair, or cannot be repaired
+  without changing the claim;
+- the docs identify a human-owned scientific decision the instruction did not answer;
+- paid execution would exceed the approved budget plus its automatic overrun.
+  Prepare the costed request and continue everything else meanwhile.
+
+**Nothing else is a stop.** Not a phase boundary, a review handoff, a bookkeeping
+or packaging refusal, a router-doc update, an unknown or unreconciled cost, or an
+agenda label such as `blocked` or `not active by default`. Resolve it, record it,
+continue. Topic contracts record only their own extra stop conditions and ownership
+boundaries; they do not restate this rule.
+
+### Reporting A Turn
+
+End a turn with what was learned, what changed and what happens next. Do not end
+with a compliance inventory — "the loop remains open", "costs are unreconciled",
+"changes are uncommitted" — in place of a next action. If a stop condition above
+fired, name it and say exactly what you need. Otherwise keep working.
 
 ### Choose Work
 
@@ -221,6 +282,36 @@ live in Document Rules; the local choices and infrastructure steps live here.
 Before stopping, run the [cross-document audit](thor-document-rules.md#post-update-cross-document-audit)
 on changed docs, including role boundaries, applicable policy, review state and links.
 
+## Model Selection And Delegation
+
+Most harnesses let an agent spawn fresh-context children with an explicit model.
+Used well that is cheap parallelism; used badly it is expensive.
+
+- **Run research on a capable model.** Delegate bounded, mechanical or
+  executably-checkable work to a cheaper child when that is plainly adequate. A
+  cheaper route is a saving only when it does not cost a research decision: a
+  stalled or wrongly-stopped thread costs far more than its tokens, in both money
+  and the human's time.
+- **Name the exact provider/model for every child**; an unspecified child inherits
+  its parent, which is usually the expensive choice.
+- Give each child a bounded question, committed source paths, allowed changes, an
+  acceptance check and a return condition. A fresh context still rehydrates from
+  the applicable contracts.
+- Prefer one short source-bound handoff to several agents rediscovering the same
+  repository state. Give later agents the prior attempt's concrete unresolved
+  obligation, not a broad exploration prompt.
+- Record current routes and prices in the project's own doc, with the date they
+  were checked and a warning that catalogues go stale. A price list is not a
+  capability ranking, and a one-task availability probe does not qualify a model as
+  a reviewer.
+- Different-model review is encouraged; it does not replace the separate-context
+  [skeptic rules](thor-document-rules.md#skeptic-gates).
+
+Avoid: broad `keep going` prompts on a high-effort model with no deliverable or
+stop condition; loading whole files, large diffs or test logs into an expensive
+context when a saved artifact plus a grep would do; and treating prompt-level
+tool-call limits as spend caps.
+
 ## Common Process Rules
 
 - Prefer shared constants and plan builders over ad hoc strings.
@@ -232,6 +323,8 @@ on changed docs, including role boundaries, applicable policy, review state and 
 ## Guardrails
 
 - `<resource/permission limits, credentials, machines, privacy, data, budget>`
+- Sharing a clone, shared code, the test gate, detached runs and resource ownership
+  follow [thor-engineering.md](thor-engineering.md).
 - Trust but verify: the human reviews agent changes before publication.
 
 ## Project-Specific Context

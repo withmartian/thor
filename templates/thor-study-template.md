@@ -42,9 +42,7 @@ takeaway rather than the axes. Omit when no single plot honestly conveys the fin
   A negative verdict requires a passing positive control and detectable-effect
   sample sizes>`
 - **Ambiguous / invalid condition**: `<what would make the run inconclusive or void>`
-- **Cost estimate**: `<estimated total cost to complete the study, or unknown; for a budget
-  request, show base + contingency = requested ceiling>` — follow
-  [Budgets And Cost Reporting](thor-document-rules.md#budgets-and-cost-reporting).
+- **Cost estimate**: `<estimated total cost to complete the study, or unknown>`
 - **Probability of success**: `<estimated chance of a positive or negative finding that guides
   the next steps, or unknown>`
 - **Skeptic review (pre-launch)**: `<reviewer/context, reviewed source references,
@@ -94,6 +92,6 @@ review-policy link to `../<topic>-agent.md#experiment-tiers` (or its canonical
 project-wide location). Adjust again for deeper folders. Remove instructional
 placeholders from the completed note.
 
-On completion: `Status: complete · <outcome> (unreviewed) · ~$<total cost, 0dp> · last changed <YYYY-MM-DD>`.
+On completion: `Status: complete · <outcome> (unreviewed) · ~$<total cost> · last changed <YYYY-MM-DD>`.
 Remove `(unreviewed)` after required post-result review passes. A review exemption
 is `not required` with its policy reference.

@@ -84,6 +84,7 @@ instead of scattering among ad-hoc docs.
 | [thor-document-rules.md](templates/thor-document-rules.md) | What each doc is for and how to update it | human |
 | [thor-glossary.md](templates/thor-glossary.md) | Single canonical vocabulary (anti-drift) | project-wide shared across topics |
 | [thor-study-template.md](templates/thor-study-template.md) | Shared master for per-study plans and records | human; copy into the active topic's study folder |
+| [thor-engineering.md](templates/thor-engineering.md) | Sharing one clone, shared code, the test gate, detached runs | human; drop the sections the project does not need |
 
 ### Naming convention
 
@@ -149,6 +150,26 @@ In a fresh session, ask the agent to identify its entry contract, applicable tie
 policy and task-specific next reads without changing files. Check the loaded
 context or read-tool trace, not only its assertion that it read the rules. Repeat
 after a harness change or a broken rehydration route.
+
+## Keep rehydration cheap
+
+Every agent — and every child agent — reads the rehydration path in full after each
+restart, compaction or model swap, so that path is the project's most-paid cost. It
+drifts silently: each addition looks small, and nothing measures the total.
+
+[`tools/check_rehydration_budget.py`](tools/check_rehydration_budget.py) measures
+it. Point it at the docs and the always-read list, give each budget a number, and
+run it in a push gate or from a test:
+
+```bash
+python3 tools/check_rehydration_budget.py --config tools/rehydration-budget.json
+```
+
+It checks that each topic's always-read path fits its word budget, that a doc on
+every path stays small, that no study note has crept onto the path, and that
+top-level docs have not multiplied. Exceeding a budget is a prompt to shorten or
+split a document, or to move detail onto the read-when-needed list — not to raise
+the number reflexively.
 
 Optionally, mark the project as a thor project so a collaborator — or you, six
 weeks later — can see which practice the docs belong to. Paste this into your own

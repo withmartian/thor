@@ -19,6 +19,7 @@ study-note location, in the topic-specific agent contract.
 | --- | --- | --- |
 | Agent Contract | Operating contract and rehydration entry point; a multi-topic repo also has a shared router. | per-topic, plus repo-wide router as needed |
 | Document Rules | This file: document roles, update workflow, terminology discipline, and anti-patterns. | project-wide |
+| Engineering Rules | How agents share a clone, fork shared code, keep the test gate green and run detached work. | project-wide |
 | Glossary | Canonical project vocabulary. | project-wide |
 | Results Summary | Compact current-state synthesis. | per-topic |
 | Results Synthesis | Mid-level empirical synthesis for a primary results theme. | per-topic or topic-index |
@@ -71,21 +72,33 @@ study-note location, in the topic-specific agent contract.
 
 ## Budgets And Cost Reporting
 
-- Treat an approved budget as one total ceiling for the authorized work: CPU/GPU/VM
-  compute, storage/network, and model/API usage, including the main agent,
-  subagents, reviews and retries. Apply this to every thread; do not seek separate
-  model-cost approval inside the approved scope and ceiling unless the human
-  explicitly restricted the approval to particular cost categories.
-- When requesting a budget, show the base total estimate, **30% contingency**, and
-  requested ceiling (`base × 1.30`). Include contingency once inside the request;
-  it does not enlarge an existing approved cap or count as actual spend.
-- Report total estimated/actual costs and budget amounts in chat and docs to the
-  **nearest dollar (0dp)**, e.g. `$123`. Sum at full precision and round only for
-  display; use unrounded values for cap checks and retain needed precision in raw
-  billing records and unit rates. Mark estimates with `~$`; label unavailable cost
-  components `unknown` rather than treating them as zero or calling a subtotal the total.
-  Apply display changes to new reporting and updated current-facing prose; do not
-  reformat frozen ledger history or byte-pinned records solely to change precision.
+**Cost is reported, never gated.** Accounting exists so the human can see what the
+research cost, not so an agent can stop over bookkeeping.
+
+- An approved budget is one ceiling for all of the authorized work: compute,
+  storage and network, and model/API usage including the main agent, subagents,
+  reviews and retries. Do not seek separate approval for a cost category inside
+  that ceiling.
+- A budget belongs to **one study as the human launched it** — that agent plus
+  every child it spawns — not to a thread or a person. Several agents may work
+  concurrently in one topic, each under its own budget, with no coordination
+  needed to stay inside it.
+- An already-started run may exceed its approved amount by an **automatic
+  overrun** without asking, when stopping would strand prior spend and scope,
+  controls, resource class and guardrails are unchanged. Set its size in the agent
+  contract; a sensible default is $25 or 25% of the approved amount, whichever is
+  greater. The overrun finishes the same run: it cannot start a new experiment,
+  add an arm, expand a search or bypass a declared hard cap.
+- Estimate in round dollars and write `unknown` when a cost is unknown. **An
+  unknown or unreconciled cost never blocks a launch, claim, conjecture update,
+  freeze, handoff or document update**, and is never recorded as zero.
+- Record one actual-cost line in the run record at close: what was spent, with
+  `unknown` for any component the harness or billing source does not expose. One
+  line, once, at the end — not a per-stage reconciliation, a separate receipt or
+  a precondition for the next phase.
+- Do not require a contingency calculation, a fixed decimal format or a machine
+  cost-record schema. A checker that only looks for budget words in a document
+  teaches boilerplate; it does not make a result more trustworthy.
 
 ## Thread Isolation And Phase Boundaries
 
@@ -130,21 +143,32 @@ in the agent contract, including which uses still require review.
 
 Process exists to make results trustworthy. A step that protects no result is removed. A project that
 prefers speed says so in its agent contract, and that preference governs older, stricter wording.
+Speed never relaxes reporting honesty, machine-evaluated controls or the verdict rules.
 
 - **Match gates to stakes.** Exploratory work runs at the project's lowest cost tier, without gates,
   within its configured limit, and may guide the next run. Rerun at a gated tier before a claim,
   conjecture update, cross-thread evidence handoff or freeze rests on it. The agent contract
   defines the tier boundaries and any scoped overrides.
 - **Each gate is one review.** Inside an approved budget, add no separate receiving reviews,
-  acknowledgements, finance acceptances or admission records.
-- **Bound runs by cost and the cloud stop, not by internal clocks.** Missing a self-set time window
-  is not a reason to refuse.
-- **Fix and continue.** A refusal from the team's own bookkeeping or guards is a defect to repair
-  within the same budget, not a new approval round. Only a budget breach, a failed control the
-  verdict depends on, or a safety guardrail stops a run.
+  acknowledgements, finance acceptances, admission records or per-stage re-admission.
+- **Receiving is a test, not a review.** A consumer reads published data with the shared reader. A
+  failing read is fixed by the producer or reported as a finding; there are no signed
+  acknowledgements.
+- **Bound runs by cost and the cloud stop, not by internal clocks.** Do not set start windows,
+  deadline margins or session clocks. Missing a self-set time window is not a reason to refuse.
+  Small same-run overruns use the [automatic overrun](#budgets-and-cost-reporting).
+- **Fix and continue.** A refusal from the team's own guards — timing, packaging, custody
+  bookkeeping, stale identifiers — is a defect to repair within the same budget and run, not a new
+  approval round. Only a cost breach beyond the automatic overrun, a failed control the verdict
+  depends on, or a safety guardrail stops a run.
 - **Size a run to settle its question.** Prefer one decisive run to several narrow ones.
 - **Record what rebuilding the result needs.** Do not keep readiness, dispatch or accounting receipts
   as separate records.
+- **Blinding is for confirmation only.** A verifier withholds its hypotheses from a producer only for
+  a run it will claim as confirming an account; for exploratory requests it may brief the producer
+  directly, and the producer still preserves every outcome.
+- **Process debt is a defect.** When a rule has produced more halts than trustworthy results, say so
+  and delete it. Adding process to fix a process problem is the usual failure mode.
 
 ## Skeptic Gates
 
@@ -313,8 +337,7 @@ Required pre-run sections:
 - **Design**: model, data, intervention, controls, metrics, sample sizes, and scope. State the minimal effect of interest and whether the stated sample sizes can detect it; if they cannot, say so before the run.
 - **Positive Control**: a known-positive manipulation included in the assay that demonstrates the metric can move under this harness.
 - **Success / Failure / Ambiguous Conditions**: what result would count as positive, negative, inconclusive, or invalid before seeing the data.
-- **Cost Estimate**: estimated total cost to complete the study, or `unknown`, following
-  [Budgets And Cost Reporting](#budgets-and-cost-reporting); include contingency when requesting a budget.
+- **Cost Estimate**: estimated total cost to complete the study, or `unknown`.
 - **Probability Of Success**: estimated chance the study yields a positive or negative finding that guides the next steps, or `unknown`.
 - **Skeptic Review (pre-launch)**: reviewer/context, source references, findings and resolution before launch, or `not required` with the applicable policy reference.
 - **Decision Impact**: what each outcome would change in results summary, results synthesis, claim-evidence map, conjectures, or agenda.
@@ -324,7 +347,7 @@ Required pre-run sections:
 Required post-run sections:
 
 - **Executive Summary**: standalone account of the goal, finding and significance at the **top** of every completed study note, including short forms and recorded exploratory studies. Apply the reader check below; preserve the tier's review state.
-- **Run Record**: command, environment, local/VM status, dates, artifact paths, upload links, commit or hash if relevant, and actual total cost (or labelled estimate/unknown).
+- **Run Record**: command, environment, local/VM status, dates, artifact paths, upload links, commit or hash if relevant, and actual total cost (or `unknown`).
 - **Results**: key quantitative and qualitative results.
 - **Interpretation**: actual read against the pre-stated success, failure, ambiguous, and invalid conditions.
 - **Prediction Scoring**: score each standing conjecture-file prediction this result bears on as `confirmed`, `refuted`, or `untouched`. A run that scores no predictions should say so explicitly.
@@ -337,7 +360,7 @@ Study-note rules:
 
 - Write the pre-run sections before launching the experiment.
 - Keep a `Status:` line below the title and role pointer: the study's current state and the date of its last real status change.
-  When the study completes, add its outcome and its total cost (0dp; `~$` if estimated), e.g.
+  When the study completes, add its outcome and its total cost (`~$` if estimated), e.g.
   `Status: complete · underpowered (unreviewed) · ~$1 · last changed 2026-10-26`. Outcomes are
   `positive`, `negative`, `mixed`, `ambiguous`, `underpowered`, `invalid`, `incomplete`, or `delivered`
   for a non-experiment output; add `(unreviewed)` while required post-result review is pending.
@@ -386,28 +409,18 @@ body, predecessors or local vocabulary.
   with them. Preserve consequential amendments and historical evidence in the body;
   update the opening to a coherent current account instead of stacking corrections.
 
-#### Author pass — before handing back any completed study note
+#### Author pass
 
-1. Draft from the scientific question, measured result and decision consequence.
-   Do not compress the execution log into a summary or copy its status vocabulary.
-2. **Try deleting each sentence and clause.** Keep it only if deletion loses information
-   needed to understand the goal, result or consequence. Remove routine success reports,
-   historical comparisons and exclusions already entailed by the claim's subject.
-   Compress a list of numbers to the comparison that decides the question.
-3. Read the title and summary in isolation. A reader must be able to state the goal,
-   achievement and meaning without expanding local codes or following a link. Check
-   the whole opening page for the same defects, then verify every retained assertion
-   against the study record. Preserve material uncertainty and review state.
-
-A draft is not ready for handback merely because the headings exist or the research
-review passed. Revise missing meaning and low-value prose before presenting it to
-the human. Apply this author pass to every recorded study, including ungated pilots.
-Include this finish condition in delegated writing briefs; the coordinating agent
-checks compliance rather than serving as the routine first editor.
+Before handing back a completed note: draft from the question, the measured result
+and the decision consequence rather than compressing the execution log. Try deleting
+each sentence — keep it only if deletion loses the goal, result or consequence — then
+read the title and summary in isolation and check a reader could state all three
+without expanding local codes or following a link. Verify what survives against the
+study record, and keep material uncertainty and review state.
 
 #### Summary-only reader check
 
-Start the existing post-result review with this brief, before the study body, linked
+A post-result reviewer can usefully start here, before the study body, linked
 predecessors or glossary:
 
 > Read only the title and executive summary. State the goal, what was achieved, and
@@ -417,46 +430,30 @@ predecessors or glossary:
 > the claim. Return `ready` or `revise` with the specific missing meaning or deletions.
 > Then read the study and verify the surviving claims and material qualifications.
 
-Include that reader assessment in the existing review response. An author resolves
-`revise` before document closeout; a scientific PASS does not resolve it. For notes
-with no required reviewer, use the author pass above. These are documentation finish
-conditions, not additional experiment approvals or reasons to rerun measurements.
+These are documentation finish conditions, not extra approvals, not a reason to rerun
+a measurement, and not a gate on the research result. An author fixes `revise` in the
+same pass; a scientific PASS does not resolve it. When feedback exposes a recurring
+writing failure, fix the shared instruction and the prompt that consumes it, not only
+the one document.
 
-When human or reviewer feedback exposes a recurring writing failure, correct its
-shared instruction or example and the template/review prompt that consumes it as
-part of the fix. A one-off rewrite alone does not resolve a process defect.
+#### Worked example
 
-#### Worked examples
+One illustrative summary, not a project result: *"We tested whether a model could
+lose a quarter of its weights while retaining language-prediction quality. Pruning
+caused only a small loss on both tested models. This makes the pruned versions
+useful candidates for the next comparison of how easily their computation can be
+extracted."* Negative and incomplete results take the same shape: what we tried,
+what happened, what it means for the next step.
 
-These are illustrative wording examples, not project results:
+Cut workflow narration — "the human authorized the study", "all controls passed",
+"this extends the earlier checks" — and limitations already implied by the scope.
+A failed control that prevented the measurement is different: it explains an
+unanswered question. Prefer the decision-relevant number: "both models stayed below
+38% at both rates, versus the 95% target" beats four raw percentages.
 
-Delete “the human authorized the study,” “all controls passed,” “the worker stopped,”
-and “this extends the earlier checks” from an ordinary result summary. A failed
-control that prevented the measurement is different: it explains an unanswered
-question. Replace “37.53%/37.43% and 37.51%/35.45% at two rates” with “both models
-stayed below 38% at both rates, versus the 95% target” when that is the decision.
-After “we proved the simplified program correct,” omit “the original model remains
-unproved.” After “this qualifies a candidate for verification tests,” omit “verification
-benefit remains unmeasured.” Neither adds information to the scoped accomplishment.
-
-- **Positive:** “We tested whether a model could lose a quarter of its weights while
-  retaining language-prediction quality. Pruning caused only a small loss on both
-  tested models. This makes the pruned versions useful candidates for the next
-  comparison of how easily their computation can be extracted.”
-- **Negative:** “We tried replacing input-dependent normalization with fixed values
-  to simplify verification. Both replacements severely damaged prediction quality.
-  These replacements are unsuitable without further training.”
-- **Incomplete:** “We tried to measure whether the trained model could be compressed
-  further. The compressed implementation failed its numerical-agreement check, so the
-  experiment could not measure the compression benefit. The comparison needs a
-  numerically reliable implementation before it can answer that question.”
-
-Optional graphic:
-
-- Where one plot carries the main result, embed it in the executive summary.
-- Choose the single most legible figure for a non-expert skim reader; a busy diagnostic panel belongs in the body.
-- The caption states the takeaway, not the axes: `Treatment lifts held-out accuracy on all five seeds` beats `Accuracy by seed`.
-- Omit the graphic when no single plot honestly conveys the finding. A plot showing a well-bounded null can be useful too.
+Where one plot carries the result, embed it and caption it with the takeaway
+(`Treatment lifts held-out accuracy on all five seeds`, not `Accuracy by seed`).
+Omit the graphic when no single plot honestly conveys the finding.
 
 ## Conjectures
 
@@ -542,60 +539,38 @@ different order explicitly in its contract.
 
 Audit the **changed fact and its dependent statements**, not just the files in the
 diff. Apply this at result/review closeout and after a delivery, retirement,
-qualification or operating-contract change:
+qualification or operating-contract change. No audit receipt or approval round is
+required; link and checker success alone does not establish semantic consistency.
 
-1. Identify the authoritative study, review, decision or interface definition.
-   Search the affected thread's top-level documents and linked programme boards or
-   inventories for that subject/identifier, including documents not yet edited.
-2. Reconcile the uses with that source. Keep measurement validity, evidence tier,
-   scientific review and publication status distinct: a recorded/published artifact
-   or passing software audit does not supply a missing research review. Refresh
-   pending-review lists, active-work rows, qualification descriptions and consumer
-   blockers when their source state changes.
-3. Read the whole affected section in its document role. Replace superseded current
-   prose and duplicated status; keep detailed evidence in its owning study/claim/
-   reference and history in the ledger. Confirm that completed records remain
-   reachable through the mapped ledger route. Do not invent a successor, rank,
-   allocation or receiver decision to fill a routing gap.
-4. Follow important links and check their **meaning**. A current-policy link must
-   land on substantive current instructions, not an empty compatibility anchor,
-   retired interface or historical decision. Pin historical decisions to a durable
-   record or Git revision instead of a mutable agenda. Prefer named obligations
-   over copied checklist step numbers; verify API/schema examples against their
-   canonical definitions. Treat machine-read Markdown headings and table columns
-   as interfaces: check their consumers when renaming them.
+- **Find every use of the changed subject**, including documents not in your diff:
+  search the topic's top-level docs, boards and inventories for the subject or
+  identifier.
+- **Reconcile each use with the authoritative source**, keeping measurement
+  validity, evidence tier, scientific review and publication status distinct. A
+  published artifact or passing software audit never supplies a missing research
+  review. Refresh pending-review lists, active-work rows and consumer blockers.
+- **Put each paragraph in its [role](#role-catalog)**: speculation in conjectures,
+  one experiment's detail in its study note, chronology in the ledger, claim
+  support in claim-evidence, interpretation in synthesis, the compact current
+  answer in the summary, future priority in the agenda.
+- **Delete repetition.** Keep detail in the most specific useful document, keep
+  conclusions and downward links above it, and replace a near-identical paragraph
+  with a pointer.
+- **Check that links still mean what they claim.** A current-policy link must land
+  on substantive current instructions, not an empty anchor, retired interface or
+  historical decision; pin historical decisions to a durable record or revision.
+  Machine-read headings and table columns are interfaces — check their consumers
+  when renaming.
+- **Do not invent a successor, rank, allocation or receiver decision** to fill a
+  routing gap, and do not silently settle a conflicting human statement. Report
+  unresolved owner decisions with their exact sources, and name in your completion
+  response the contradictions repaired and any left open.
 
-Preserve published identifiers, historical evidence and human ownership. Report
-unresolved owner decisions or conflicting human statements with their exact sources
-instead of silently settling them. In the existing completion response, name the
-state contradictions repaired and any unresolved ones. Link/checker success alone
-does not establish this semantic consistency; no separate audit receipt or approval
-round is required.
-
-Ask:
-
-- Is this paragraph mainly speculative? It belongs in conjectures.
-- Is this paragraph empirical detail from one experiment? It belongs in a study note.
-- Is this paragraph bundle chronology or artifact coverage? It belongs in the results ledger.
-- Is this paragraph assigning evidence support to a durable claim? It belongs in the claim-evidence map.
-- Is this paragraph detailed mechanism interpretation or comparison? It belongs in results synthesis.
-- Is this paragraph the compact current-state answer? It belongs in results summary.
-- Is this paragraph about future priority? It belongs in the agenda.
-
-Then remove repetition:
-
-- If the same result appears in multiple reader-facing docs, keep detail only in the most specific useful document.
-- Higher-level docs should keep conclusions and links downward.
-- Lower-level docs should keep evidence and avoid repeating project-level framing.
-- If two documents contain near-identical paragraphs, delete one and replace it with a pointer.
-
-Finally verify the operating contract:
-
-- Check changed instructions against their canonical rules and scoped exceptions.
-- Match review labels to the actual review record and the tier's permitted uses.
-- Check role pointers, relative links and anchors from each file's actual location.
-- Preserve ownership, mandatory versus optional meaning, and meaningful conditions.
-- Check that examples and validators demonstrate the outcomes they claim to check.
+Finally verify the operating contract: check changed instructions against their
+canonical rules and scoped exceptions, match review labels to the actual review
+record and the tier's permitted uses, resolve role pointers and relative links from
+each file's real location, preserve ownership and mandatory-versus-optional meaning,
+and confirm that examples and validators demonstrate what they claim to check.
 
 Drift smells:
 

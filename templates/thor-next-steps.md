@@ -8,8 +8,7 @@ may guide the next run with their `exploratory / unreviewed` label and record li
 Move completed trails to the study note or ledger, then delete the completed
 entries here. Keep the queue within the configured agenda cap.
 
-Estimate total cost under [Budgets And Cost Reporting](thor-document-rules.md#budgets-and-cost-reporting)
-and probability of a decision-useful result here until a study note
+Estimate total cost and probability of a decision-useful result here until a study note
 exists, then link to its estimates rather than maintaining two copies. Use
 `unknown` for an unestimable value; estimate blocked work assuming its blocker clears.
 
