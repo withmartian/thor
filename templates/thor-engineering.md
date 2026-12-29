@@ -108,6 +108,38 @@ documentation or contract change can be checked on any machine. Tests needing
 heavy packages skip at import rather than importing them unconditionally at module
 scope.
 
+## Locking a launch
+
+*Optional. Keep it where a run is frozen against a source snapshot.*
+
+**A guard may invalidate a launch only for something that can change the
+measurement.** Placement, timing, prose, documentation and unrelated modules
+cannot. Reproduction needs to know what ran; it does not need to prove what could
+have run. The failure mode this prevents is a chain that re-signs itself: a
+capacity stockout or an edit to an unrelated error string invalidates a frozen
+source, which forces a version bump, fresh locks, a new approval and a lost run.
+
+- **Lock the entry point's dependency closure, not the repository.** Follow the
+  launch entry point's own imports and hash only what it reaches, declaring any
+  file reached outside them. A training run must not be invalidated by another
+  topic's code that it never imports.
+- **Sign the science; leave placement out.** Bind the source commit and closure
+  lock, the input, treatment and recipe locks, the review reference, the resource
+  *class* and the budget. Which machine the scheduler had free is an accident:
+  record it per attempt, so a stockout retries against the same plan.
+- **No start windows or session clocks.** Derive the stop deadline from the
+  remaining budget at launch, so an approved plan never expires.
+- **Append attempts; never re-sign.** One plan per study plus a log of placements,
+  outcomes and spend — not a new intent, nonce and cost file per attempt.
+- **Make re-locking cheap.** When reachable code genuinely changes, regenerate the
+  lock and carry the study, inputs, treatment, recipe, review and budget over
+  unchanged with a stated reason. Re-review only when behaviour changed, not
+  wording.
+- **Name the review by committed path and revision**, not by a hash of its prose,
+  so a typo fix cannot void a passed review.
+- **One shared implementation.** Per-study launch machinery guarantees the next
+  study reinvents it, with its own novel invalidation modes.
+
 ## Detached runs
 
 *Optional. Keep it where runs outlive the session that started them.*

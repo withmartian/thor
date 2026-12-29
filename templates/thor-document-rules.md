@@ -28,6 +28,7 @@ study-note location, in the topic-specific agent contract.
 | Experiment Agenda | Ranked, current-facing planned next experiments. | per-topic |
 | Conjectures | Human-owned or agent-owned speculative beliefs and predictions. | per-topic, owner-specific |
 | Study Notes | Individual study plans, methods, artifacts, results, interpretation, skeptic gates, and immediate next read. | per-study |
+| Cross-Topic Finding | **Transient** evidence report and decision request to another topic. Deleted by its author once the receiving topic records its decision. | per-pair, temporary |
 
 ## Terminology Discipline
 
@@ -69,6 +70,8 @@ study-note location, in the topic-specific agent contract.
   self-reported pass does not replace its evidence.
 - Keep that evidence in the existing study or run record; add no separate receipt
   or approval step merely to prove that an instruction was read.
+- Markdown states what is true now; version control carries its editing history. Preserve amendment
+  history only where immutable published artifacts depend on it.
 
 ## Budgets And Cost Reporting
 
@@ -126,11 +129,45 @@ and agenda rankings only after post-result review. Exploratory agenda changes ar
 the explicit exception. Projects with other provisional-update rules state them
 in the agent contract, including which uses still require review.
 
+## Cross-Topic Findings
+
+*Multi-topic projects only.* A topic that measures something affecting another topic reports a
+**finding**. It does not hand over a plan. The distinction is not politeness: a producing topic
+reasons in its own format, against its own constraints, with its own vocabulary, and a plan written
+in that frame is lower-quality than one the receiving topic would write for itself.
+
+- **A topic may report what it measured and what that costs itself.** It may not specify actions,
+  enumerate option spaces or recommend between options inside another topic's domain. State the
+  evidence, the consequence for the reporting topic, and the decision being requested.
+- **The receiving topic owns the decision and the work.** It converts an inbound finding into its own
+  agenda item or study note, in its own format, and records the decision in its own docs.
+- **The finding is deleted once that decision is recorded**, by its author. It is process, not
+  knowledge; long-lived findings become "how we got here" narration that competes with the records.
+- **A finding may never be the sole home of a measurement.** Every figure it quotes must be
+  recoverable without it, from a published record or a script that re-derives it. Check this before
+  writing the prose, not at deletion time.
+- **The receiving topic must not cite a finding from a permanent doc.** Restate what is needed; a
+  provenance back-link is the tie that makes the finding undeletable later.
+- **A met producer contract is sufficient.** Costs and taxes a producer reports are continuous
+  tradeoffs, not eligibility filters; consumers may not add unspecified future evidence requirements
+  to work that already satisfies the agreed contract.
+
+Naming: `<from>-to-<to>-<topic>-finding.md`, for example `maths-to-paper-intake-finding.md`.
+
 ## Evidence And Verdict Rules
 
 - Include a known-positive control in every new assay to demonstrate that its metric can move under this harness. Record the observed control result, not just its planned presence.
 - State the minimal effect of interest and whether the sample sizes can detect it before running the study. State inadequate sensitivity explicitly.
 - Assign `negative` only with a passing positive control and enough sensitivity to detect the stated effect. Otherwise use the applicable `ambiguous`, `underpowered` or `invalid` verdict; a flat result with a failed positive control is never `negative`.
+- Preregister thresholds and check they are reachable given the metric's actual range, its chance and
+  ceiling values, and how far the control moved. Never choose or relax a threshold after seeing the
+  data it judges.
+- Give every load-bearing estimate an interval with its dominant variance components. A proportion
+  threshold needs a proportion interval and an explicit `above`/`spans`/`below` state.
+- Define each verdict predicate once and import it everywhere, so the record and the prose cannot
+  drift apart. Persist the numbers and verdict fields that justify a record before publishing it.
+- Report the full set of trained or tested conditions and pair the comparisons. Do not infer an
+  effect from a difference of minima attained on different conditions.
 - Record missing, failed and incomplete runs as such. Missing artifacts are not evidence of success or zero failures.
 - Score each standing conjecture-file prediction a completed study bears on as `confirmed`, `refuted` or `untouched`. State explicitly when none apply.
 - Record a streak of refuted or untouched predictions in the agent conjecture file after the required post-result gate. Propose changes to human conjectures to their owner. A stale streak is a reason to revisit the frame.
@@ -167,6 +204,10 @@ Speed never relaxes reporting honesty, machine-evaluated controls or the verdict
 - **Blinding is for confirmation only.** A verifier withholds its hypotheses from a producer only for
   a run it will claim as confirming an account; for exploratory requests it may brief the producer
   directly, and the producer still preserves every outcome.
+- **A guard may invalidate a launch only for something that can change the measurement.** Lock the
+  run's actual dependency closure, not the repository; keep placement, timing and prose out of
+  anything signed; and make re-locking cheap rather than a version bump, a fresh review and a new
+  approval. See [Locking a launch](thor-engineering.md#locking-a-launch).
 - **Process debt is a defect.** When a rule has produced more halts than trustworthy results, say so
   and delete it. Adding process to fix a process problem is the usual failure mode.
 
@@ -608,3 +649,6 @@ Drift smells:
 - Do not create method-specific top-level synthesis docs unless results synthesis has become too large to serve as the primary synthesis.
 - Do not create a glossary per topic; there is exactly one `thor-glossary.md` per project.
 - Do not add approval steps, receipts or deadlines that protect no result. Ceremony that delays work without making a result more trustworthy is a process failure.
+- Do not add `scientific`, `engineering_smoke` or `not_scientific_evidence` style labels to new record
+  formats; nobody can judge a result's scientific worth when the file is written. Mark a test or smoke
+  run with a plain flag instead.
