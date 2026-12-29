@@ -299,6 +299,15 @@ Use it to answer:
 - what result would change priorities
 - which tempting lines are deliberately paused
 
+### Tight purpose
+
+The agenda is a routing queue: it says what should be done next, in what
+order, and what would count as done. It may link to policy, human decisions,
+ranking criteria, designs and evidence, but it does not define or preserve
+them. If text will still matter after the current ranked item changes, put it
+in the agent contract, conjectures, study note, programme board, ledger,
+claim-evidence map or synthesis instead, and leave only a short pointer here.
+
 Rules:
 
 - Keep it ranked and current-facing.
@@ -589,6 +598,9 @@ Drift smells:
 - Do not put results-summary or results-synthesis paragraphs in conjecture docs.
 - Do not promote the latest mechanism chain into the results summary unless it changes the compact current-state story.
 - Do not let the agenda preserve completed plans as history.
+- Do not let the agenda become a thread operating manual, ranking-policy store,
+  human-decision archive or study-design notebook; it is a short ranked queue
+  with links to those records.
 - Do not promote a flat result to `negative` without a passing positive control and adequate detectable effect size.
 - Do not run the skeptic in the working session's own context.
 - Do not treat prediction scoring as permission to bypass the active contract's review and conjecture-ownership rules.
