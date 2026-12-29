@@ -138,8 +138,13 @@ programme. Local documentation work needs no cloud authentication or VM inspecti
 
 Edit human-owned docs only with explicit authorization. Record disagreements
 with human conjectures in the agent conjecture file; proposing a revision does
-not authorize changing the human's beliefs. A required review or source snapshot
-does not itself grant permission to commit or push.
+not authorize changing the human's beliefs.
+
+Human review is required before a result becomes **load-bearing evidence** — a
+claim, a conjecture update, a freeze or a cross-topic handoff. Committing and
+pushing are not that moment: they are how work becomes visible and reviewable, so
+publish your own reviewed paths without asking, under
+[thor-engineering.md](thor-engineering.md#concurrent-agents-in-one-clone).
 
 Do not use “shared” ambiguously. In multi-topic projects, “shared” means shared across topics/threads, not merely co-edited by human and agent.
 
@@ -191,7 +196,8 @@ The loop includes writing or amending the study note, preparing locks and cost
 forecasts, launching required separate-context reviews, resolving or explicitly
 carrying non-blocking findings, executing the approved run, recording results and
 actual costs, running required post-result review before reviewed uses, updating
-router docs and running the cross-document audit.
+router docs, committing and pushing your own reviewed paths, and running the
+cross-document audit.
 
 **Repair and search are included by default.** If an implementation, packaging,
 publication, source-lock or control path fails, stop the affected judged claim,
@@ -217,10 +223,11 @@ Stop only when one of these fires:
   Prepare the costed request and continue everything else meanwhile.
 
 **Nothing else is a stop.** Not a phase boundary, a review handoff, a bookkeeping
-or packaging refusal, a router-doc update, an unknown or unreconciled cost, or an
-agenda label such as `blocked` or `not active by default`. Resolve it, record it,
-continue. Topic contracts record only their own extra stop conditions and ownership
-boundaries; they do not restate this rule.
+or packaging refusal, a router-doc update, committing or pushing your own reviewed
+paths, an unknown or unreconciled cost, or an agenda label such as `blocked` or
+`not active by default`. Resolve it, record it, continue. Topic contracts record
+only their own extra stop conditions and ownership boundaries; they do not restate
+this rule.
 
 ### Reporting A Turn
 

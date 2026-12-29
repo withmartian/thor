@@ -36,11 +36,15 @@ to commit other agents' files, and it does not prevent creating an isolated work
   ask the owner for a committed revision before using them as a frozen review or
   launch dependency. Continue independent work meanwhile. Do not commit their
   drafts or copy a dirty checkout into your source snapshot.
-- **Commit authority remains scoped.** A requirement for committed evidence or a
-  pushed launch source is not itself permission to commit or push. When authorized,
-  stage only your owned, reviewed paths and inspect the entire staged diff before
-  committing; never use `git add -A` or `git commit -a`, and never sweep another
-  author's already-staged changes into your commit.
+- **Committing and pushing your own work needs no approval.** Publishing your
+  owned paths, once they have passed the reviews their tier requires, is ordinary
+  work — including when a controller needs a published revision to stage from. Do
+  not ask; do it, and say what you pushed. What stays out of bounds is other
+  people's work and published history: stage only your owned paths and inspect the
+  entire staged diff before committing, never `git add -A` or `git commit -a`,
+  never sweep another author's staged changes into your commit, and never rewrite,
+  force-push or amend anything already published. Fast-forward before pushing and
+  resolve conflicts in your own branch.
 - **Run hooks in the owning worktree.** Hooks may temporarily stash unstaged files.
   "Clean worktree" means a clean source snapshot for the relevant operation, not a
   globally clean clone. Do not run commit or push hooks across another
