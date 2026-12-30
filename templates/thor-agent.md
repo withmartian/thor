@@ -122,6 +122,10 @@ programme. Local documentation work needs no cloud authentication or VM inspecti
 - This file is the source of truth for concrete filenames, topic names, artifact stores, autonomy limits, and infrastructure workflow.
 - The Experiment Tiers section defines local gate applicability. Put explicit
   project overrides here and link them from affected docs; do not leave rival defaults.
+  For conflicting or stricter process in a topic contract, study plan or coordination
+  record, [Proportionate Process](thor-document-rules.md#proportionate-process) wins.
+  This does not change approved scientific scope, budgets, safety, ownership or
+  data custody guardrails, reporting honesty, required controls or verdict rules.
 - `thor-document-rules.md` is the source of truth for portable document roles, update order, terminology discipline, skeptic gates, and anti-patterns.
 - `thor-glossary.md` is the source of truth for canonical vocabulary across all topics.
 - Study notes are the source of truth for individual experiment plans, amendments, run records, results, skeptic reviews, and immediate next read.

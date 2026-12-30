@@ -178,9 +178,11 @@ Naming: `<from>-to-<to>-<topic>-finding.md`, for example `maths-to-paper-intake-
 
 ## Proportionate Process
 
-Process exists to make results trustworthy. A step that protects no result is removed. A project that
-prefers speed says so in its agent contract, and that preference governs older, stricter wording.
-Speed never relaxes reporting honesty, machine-evaluated controls or the verdict rules.
+Process exists to make results trustworthy. A step that protects no result is removed. Where a topic
+contract, study plan or coordination record prescribes stricter or conflicting process, this
+section wins; bring affected docs into line at their next edit. This precedence does not change
+approved scientific scope or budgets, safety, resource ownership or data custody guardrails,
+reporting honesty, machine-evaluated controls or the verdict rules.
 
 - **Match gates to stakes.** Exploratory work runs at the project's lowest cost tier, without gates,
   within its configured limit, and may guide the next run. Rerun at a gated tier before a claim,
