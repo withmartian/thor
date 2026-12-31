@@ -190,6 +190,8 @@ reporting honesty, machine-evaluated controls or the verdict rules.
   defines the tier boundaries and any scoped overrides.
 - **Each gate is one review.** Inside an approved budget, add no separate receiving reviews,
   acknowledgements, finance acceptances, admission records or per-stage re-admission.
+- **Bound review and repair as a whole.** Use one study-wide allowance and focused rechecks, not an
+  unlimited series of newly named blockers. Apply [bounded review and repair](#bounded-review-and-repair).
 - **Receiving is a test, not a review.** A consumer reads published data with the shared reader. A
   failing read is fixed by the producer or reported as a finding; there are no signed
   acknowledgements.
@@ -228,6 +230,55 @@ Rules:
 - The working thread owns the final call; unresolved disagreement is recorded, not hidden.
 - Record the reviewer/context, reviewed source references, findings and resolution in the study note's Skeptic Review sections. Keep the actual review or a durable link to it; a bare `passed` checkbox is insufficient.
 - An overrule records a decision, not a changed measurement. A failed control still limits the verdict under [Evidence And Verdict Rules](#evidence-and-verdict-rules).
+
+### Bounded review and repair
+
+Apply this to formal skeptic gates and to preliminary engineering review. It does
+not turn an engineering recheck into a formal gate or waive the separate-context
+and recording requirements for one.
+
+- **Keep one severity basis.** Apply the same severity definitions and operating
+  assumptions from the first review to every later finding and round; compare its
+  severity with earlier findings. A new finding is not more serious merely because
+  earlier ones were fixed. If evidence or scope changes an assumption, record the
+  change and its effect on the comparison. A scientific blocker would make the
+  result wrong or uninterpretable; a non-blocker leaves the scoped result interpretable,
+  perhaps with wider uncertainty or extra process. Use the project's labels if
+  defined. For a claimed blocker, identify a credible triggering scenario, severity,
+  concrete consequence, supporting evidence or reasoning, and relevant existing
+  controls and backstops. Distinguish demonstrated behavior from synthetic or
+  hypothetical behavior. A credible serious safety, ownership, custody or budget
+  violation can block even when it does not invalidate the scientific result;
+  low probability alone does not waive a guardrail.
+- **Carry non-blockers.** Record non-blocking findings and risks with their
+  limitations; do not promote them to blockers without new evidence that meets the
+  same blocker criteria, or automatically start another repair cycle. Fix them when
+  proportionate and inside the approved scope and budget. Never relabel a failed
+  verdict-gating control or a genuine safety guardrail violation as non-blocking
+  for speed.
+- **Recheck the fix, not the universe.** Prefer the same separate reviewer context
+  for a focused recheck of the original finding and changed behavior, when available;
+  supply the original review and applicable snapshot rather than the author's
+  conclusions. If that reviewer is unavailable or compromised, use another separate
+  context with the same severity basis and review history. Do not launch a fresh
+  broad audit after each fix. Request one focused recheck per fix or batch; repeat
+  only for a specific unresolved concern or material new change, recording why.
+  Report any genuinely new material blocker encountered, with the same evidence and
+  severity basis; a repair that introduces one must not bypass review or a guardrail.
+  The [skeptic gate](#skeptic-gates) requirements still apply.
+- **Budget across the study.** Before extended review or engineering, plan one
+  allowance within the approved study budget for the working agent and all children,
+  including all review and repair rounds. Reserve a realistic share for execution,
+  required review and delivery; record the allowance and forecast in the existing
+  study or planning record, without creating a new approval gate. Track known spend
+  and estimate remaining work without treating an unknown cost as zero or making
+  cost reconciliation a new gate. Do not reset the allowance for each issue or
+  reviewer. Reallocate unused funds within the approved envelope when doing so still
+  permits the authorized work; no new human approval is needed for that reallocation.
+  If the allowance is exhausted and cannot be safely reallocated, pause further paid
+  review/engineering, surface the remaining blocker, severity, cost and options,
+  and continue independent authorized work. Exhausting the allowance never
+  authorizes an unsafe launch or an unreviewed claim.
 
 ## Agent Contract
 

@@ -209,8 +209,12 @@ record the failure, then attempt a bounded repair inside the same named item. If
 candidate, route or discriminator is inconclusive before it yields a claim-bearing
 result, try the next sensible candidate within that item. Make up to the configured
 number of [repair / search attempts](#project-config) per distinct blocker or
-candidate family before stopping as exhausted. The human need not separately say "repair" or
-"search". This is not licence to shop for an outcome: never change a locked success
+candidate family before stopping as exhausted. This is a maximum, not a target or
+a mandatory number of review rounds. Attempts share the study-wide review and
+engineering allowance; opening another blocker does not replenish it. Follow
+[bounded review and repair](thor-document-rules.md#bounded-review-and-repair)
+for severity, rechecks and the shared allowance. The human need not separately say
+"repair" or "search". This is not licence to shop for an outcome: never change a locked success
 predicate after seeing judged outcomes, open held-out data to tune the same claim,
 add an arm outside the named scope or bypass a failed verdict-gating control. Record
 what failed, what changed and what controls reran.
@@ -223,6 +227,9 @@ Stop only when one of these fires:
 - a verdict-gating control still fails after bounded repair, or cannot be repaired
   without changing the claim;
 - the docs identify a human-owned scientific decision the instruction did not answer;
+- the study-wide review/engineering allowance is exhausted and cannot be safely
+  reallocated inside the approved study envelope; present the remaining blocker,
+  severity, cost and options while continuing independent authorized work;
 - paid execution would exceed the approved budget plus its automatic overrun.
   Prepare the costed request and continue everything else meanwhile.
 
